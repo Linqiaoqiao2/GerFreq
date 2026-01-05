@@ -1,0 +1,545 @@
+.statistics-screen {
+  min-height: 100vh;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  padding: 40px 20px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.statistics-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Top Section: Progress Cards */
+.progress-cards-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+/* Bottom Section: Categories */
+.categories-section {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Stat Card */
+.stat-card {
+  background-color: var(--color-card-bg);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0 0 24px 0;
+}
+
+/* Progress Card */
+.progress-card {
+  /* No special grid span needed now */
+}
+
+.progress-section {
+  margin-bottom: 32px;
+}
+
+.progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.progress-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.progress-stats {
+  margin-bottom: 12px;
+}
+
+.progress-text {
+  font-size: 15px;
+  color: var(--color-sub-text);
+}
+
+.progress-bar-container {
+  width: 100%;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  background-color: var(--color-icon-bg);
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #FF6B6B 0%, #FFA500 5%, #3B82F6 10%, #3B82F6 100%);
+  border-radius: 6px;
+  position: relative;
+  transition: width 0.3s ease;
+}
+
+.progress-bar-start {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 10%;
+  height: 100%;
+  background: linear-gradient(90deg, #FF6B6B 0%, #FFA500 50%, #8B5CF6 100%);
+  border-radius: 6px 0 0 6px;
+}
+
+/* Total Words Section */
+.total-words-section {
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+}
+
+.total-words-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.total-words-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.expand-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  color: var(--color-text);
+}
+
+.total-words-value {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.chevron-icon {
+  color: var(--color-sub-text);
+  transition: transform 0.2s;
+}
+
+.chevron-icon.expanded {
+  transform: rotate(180deg);
+}
+
+.expanded-details {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.detail-label {
+  font-size: 14px;
+  color: var(--color-sub-text);
+}
+
+.detail-value {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* Goal Card */
+.goal-card {
+  /* Margin handled by grid gap */
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.change-goal-link {
+  font-size: 14px;
+  color: #8B5CF6;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.change-goal-link:hover {
+  color: #7C3AED;
+}
+
+.goal-status {
+  margin-bottom: 24px;
+}
+
+.goal-text {
+  font-size: 15px;
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+/* Weekly Progress */
+.weekly-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.week-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.day-box {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-border);
+  background-color: var(--color-background);
+  transition: all 0.2s;
+}
+
+.day-box.empty {
+  background-color: var(--color-background);
+  border-color: var(--color-border);
+}
+
+.day-box.completed {
+  background-color: #10B981;
+  border-color: #10B981;
+  color: #FFFFFF;
+}
+
+.week-day-label {
+  font-size: 12px;
+  color: var(--color-sub-text);
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Complete Card */
+.complete-card {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.complete-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.complete-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: rgba(16, 185, 129, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #10B981;
+  flex-shrink: 0;
+}
+
+.complete-card .card-title {
+  margin: 0;
+}
+
+.complete-message {
+  font-size: 15px;
+  color: var(--color-text);
+  font-weight: 600;
+  margin: 0 0 8px 0;
+}
+
+.complete-description {
+  font-size: 14px;
+  color: var(--color-sub-text);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0 0 20px 0;
+}
+
+/* Categories Grid */
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.category-card {
+  background-color: var(--color-card-bg);
+  border-radius: 12px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid var(--color-border);
+  position: relative;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+}
+
+.category-card:hover:not(.locked) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-color: var(--color-text);
+}
+
+.category-card.locked {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.category-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.category-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background-color: var(--color-icon-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text);
+}
+
+.lock-icon {
+  color: var(--color-sub-text);
+}
+
+.category-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0 0 8px 0;
+  line-height: 1.3;
+}
+
+.category-description {
+  font-size: 13px;
+  color: var(--color-sub-text);
+  line-height: 1.5;
+  margin: 0 0 16px 0;
+  flex: 1;
+}
+
+.category-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: auto;
+}
+
+.progress-indicators {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.progress-icon {
+  color: var(--color-sub-text);
+  opacity: 0.3;
+}
+
+.progress-icon.active {
+  color: #FFD60A;
+  opacity: 1;
+}
+
+/* Frequency Analysis Card */
+.frequency-card {
+  margin-top: 24px;
+}
+
+.frequency-analysis-content {
+  margin-top: 16px;
+}
+
+.frequency-stats {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.frequency-stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.frequency-stat-label {
+  font-size: 13px;
+  color: var(--color-sub-text);
+}
+
+.frequency-stat-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.frequency-distribution {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.distribution-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.distribution-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.distribution-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.distribution-count {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-sub-text);
+}
+
+.distribution-bar {
+  width: 100%;
+  height: 8px;
+  background-color: var(--color-icon-bg);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.distribution-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.distribution-bar-fill.very-common {
+  background-color: #10B981;
+}
+
+.distribution-bar-fill.common {
+  background-color: #3B82F6;
+}
+
+.distribution-bar-fill.uncommon {
+  background-color: #FBBF24;
+}
+
+.distribution-bar-fill.rare {
+  background-color: #EF4444;
+}
+
+.frequency-insight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background-color: var(--color-icon-bg);
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--color-text);
+}
+
+.frequency-insight svg {
+  color: #10B981;
+  flex-shrink: 0;
+}
+
+.loading-text {
+  text-align: center;
+  color: var(--color-sub-text);
+  padding: 20px;
+}
+
+@media (max-width: 768px) {
+  .statistics-screen {
+    padding: 20px 16px;
+  }
+  
+  .progress-cards-section {
+    grid-template-columns: 1fr;
+  }
+  
+  .stat-card {
+    padding: 20px;
+  }
+  
+  .week-row {
+    gap: 6px;
+  }
+  
+  .categories-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+  }
+  
+  .category-card {
+    padding: 16px;
+    min-height: 160px;
+  }
+
+  .frequency-stats {
+    flex-direction: column;
+    gap: 16px;
+  }
+}

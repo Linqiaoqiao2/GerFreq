@@ -1,0 +1,32 @@
+.pronunciation-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+  gap: 12px;
+}
+
+.audio-button {
+  padding: 8px;
+  border-radius: 20px;
+  background-color: #373737ff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.audio-button:hover {
+  background-color: #4a4a4a;
+}
+
+.pronunciation-text {
+  font-size: 18px;
+  color: #BBBBBB;
+  text-align: center;
+  font-family: monospace;
+}
+

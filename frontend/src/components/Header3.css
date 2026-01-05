@@ -1,0 +1,49 @@
+.header3-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background-color: #121212;
+  height: 70px;
+}
+
+.back-button,
+.bookmark-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s;
+}
+
+.back-button:hover,
+.bookmark-button:hover {
+  opacity: 0.7;
+}
+
+.progress-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.progress-bar-track {
+  width: 100%;
+  max-width: 300px;
+  height: 8px;
+  background-color: #2C2C2E;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background-color: #FFD60A;
+  transition: width 0.3s ease;
+}
+

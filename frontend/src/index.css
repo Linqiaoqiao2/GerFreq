@@ -1,0 +1,56 @@
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Dark Theme (默认) */
+[data-theme="dark"] {
+  --color-background: #121212;
+  --color-card-bg: #1E1E1E;
+  --color-header-bg: #121212;
+  --color-modal-bg: #2C2C2E;
+  --color-icon-bg: #373737ff;
+  --color-text: #FFFFFF;
+  --color-sub-text: #BBBBBB;
+  --color-sub-text-lighter: #d8d8ddff;
+  --color-border: #2C2C2E;
+  color-scheme: dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #121212;
+}
+
+/* Light Theme */
+[data-theme="light"] {
+  --color-background: #FFFFFF;
+  --color-card-bg: #F5F5F5;
+  --color-header-bg: #FFFFFF;
+  --color-modal-bg: #E0E0E0;
+  --color-icon-bg: #E8E8E8;
+  --color-text: #000000;
+  --color-sub-text: #666666;
+  --color-sub-text-lighter: #333333;
+  --color-border: #D0D0D0;
+  color-scheme: light;
+  color: rgba(0, 0, 0, 0.87);
+  background-color: #FFFFFF;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+

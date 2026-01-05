@@ -1,0 +1,29 @@
+{
+  "rewrites": [
+    {
+      "source": "/gerfreq/:path*",
+      "destination": "/gerfreq/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/gerfreq/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/gerfreq/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}
+
